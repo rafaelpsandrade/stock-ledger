@@ -1,0 +1,5 @@
+spring:
+  datasource:
+    url: "${DB_URL:jdbc:postgresql://localhost:5432/stock_ledger}"
+    username: "${DB_USER:stock}"
+    password: "${DB_PASSWORD}"

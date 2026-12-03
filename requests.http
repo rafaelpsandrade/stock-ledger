@@ -1,0 +1,32 @@
+@baseUrl = http://127.0.0.1:8080
+
+### 1. Cadastrar produto
+# @name produto
+POST {{baseUrl}}/api/products
+Content-Type: application/json
+
+{"sku":"CABO-01","name":"Cabo USB"}
+
+### 2. Registrar uma entrada
+POST {{baseUrl}}/api/products/{{produto.response.body.$.id}}/movements
+Content-Type: application/json
+Idempotency-Key: entrada-01
+
+{"direction":"IN","quantity":10}
+
+### 3. Repetir a entrada com a mesma chave
+POST {{baseUrl}}/api/products/{{produto.response.body.$.id}}/movements
+Content-Type: application/json
+Idempotency-Key: entrada-01
+
+{"direction":"IN","quantity":10}
+
+### 4. Tentar retirar mais que o saldo
+POST {{baseUrl}}/api/products/{{produto.response.body.$.id}}/movements
+Content-Type: application/json
+Idempotency-Key: saida-01
+
+{"direction":"OUT","quantity":11}
+
+### 5. Conferir histórico
+GET {{baseUrl}}/api/products/{{produto.response.body.$.id}}/movements

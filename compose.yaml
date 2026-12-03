@@ -1,0 +1,18 @@
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: stock_ledger
+      POSTGRES_USER: stock
+      POSTGRES_PASSWORD: "${DB_PASSWORD:?Defina DB_PASSWORD antes de iniciar}"
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - stock-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U stock -d stock_ledger"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+volumes:
+  stock-db:
